@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civic Research | Evidence & Release Explorer</title>
+<style>
+:root{--paper:#f3f6f5;--ink:#1b2928;--muted:#485a56;--rule:#cbd4cc;--accent:#235d4a;--mark:#963f25;--white:#fff;--line:var(--rule);font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}*{box-sizing:border-box}body{margin:0}header,main{width:min(100% - 36px,1060px);margin:auto}header{padding:22px 0 15px;border-top:5px solid var(--accent);border-bottom:1px solid var(--rule)}.mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem;color:var(--muted)}.mast b{color:var(--ink)}h1,h2{font-family:Georgia,serif;line-height:1.12;text-wrap:balance;font-weight:500}h1{font-size:clamp(2rem,4vw,3rem);margin:.35rem 0}.deck{max-width:67ch;color:var(--muted);margin:.55rem 0 0;text-wrap:pretty}main{padding:0 0 2.5rem}nav{display:flex;flex-wrap:wrap;gap:0 1.35rem;margin:0 0 20px;border-bottom:1px solid var(--rule)}nav a{padding:.65rem 0}a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:2px}.panel{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--rule)}h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:0 0 .35rem}h3{margin:.1rem 0 .4rem;font-size:1.05rem}p{margin:.35rem 0 .85rem}.quiet,footer{color:var(--muted);text-wrap:pretty}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:.5rem .9rem}.filters label{font-size:.88rem;font-weight:650}select,.reset{display:block;margin:.15rem 0 0;min-height:44px;padding:.4rem .55rem;border:1px solid #72847a;border-radius:4px;background:var(--white);color:var(--ink);font:inherit}.reset{cursor:pointer;color:var(--accent)}.plot-block{margin:.9rem 0 .55rem;padding:.75rem clamp(.65rem,2vw,1.1rem);background:var(--white);border:1px solid var(--rule)}.plot-head{display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap}.plot-head strong{font:2rem/1.05 Georgia,serif;font-variant-numeric:tabular-nums}.plot-head span,.axis-note{color:var(--muted);font-size:.9rem}.plot-scroll{overflow-x:auto;padding:5px 4px 6px 3px}.chart{display:block;width:100%;height:clamp(145px,22vw,205px);margin:0}.grid-line{stroke:#d6dfd7;stroke-width:1;vector-effect:non-scaling-stroke}.bars{display:grid;grid-template-columns:repeat(var(--count),minmax(24px,1fr));gap:1px;box-sizing:border-box;margin-top:0}.bars button{display:grid;place-items:center;min-height:32px;padding:0 1px;background:none;border:0;border-radius:2px;color:var(--muted);font:inherit;font-size:.78rem;cursor:pointer;white-space:nowrap}.bars button:hover,.bars button[aria-pressed=true]{color:var(--ink);background:#eff3ec}.bars button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--mark);font-weight:700}.bar{fill:var(--accent)}.bar.selected{fill:var(--mark)}.bar-hit{fill:transparent;cursor:pointer}.bar-hit:hover+.bar{opacity:.75}.readout{padding:.42rem .15rem 0;font-size:.96rem;font-variant-numeric:tabular-nums;margin:0}.readout strong{color:var(--mark)}.compare{display:grid;grid-template-columns:1fr 1fr;margin:1rem 0;border:1px solid var(--rule);background:var(--white)}.compare article{padding:clamp(.85rem,2.3vw,1.25rem)}.compare article+article{border-left:1px solid var(--rule)}.compare h3{font-size:.92rem;color:var(--muted)}.compare dl{margin:.55rem 0 0}.compare dl div{display:flex;align-items:baseline;gap:.3rem .75rem;margin:.3rem 0;flex-wrap:wrap}.compare dd{font:1.7rem/1.1 Georgia,serif;font-variant-numeric:tabular-nums;order:-1;margin:0}.compare dt{font-size:.93rem}.compare-note{padding-left:.75rem;border-left:3px solid var(--accent)}.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.sources article{border-top:2px solid var(--rule);padding-top:.75rem}.badge{font-size:.85rem;color:var(--muted)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.45rem 0}th,td{padding:.45rem .55rem;text-align:left;border-bottom:1px solid var(--rule)}summary{min-height:36px;padding:.3rem 0;font-weight:700;cursor:pointer;color:var(--accent)}footer{font-size:.9rem}.skip{position:absolute;top:-6rem;left:1rem;background:white;padding:.5rem}.skip:focus{top:1rem}@media(max-width:560px){.compare,.sources{grid-template-columns:1fr}.compare article+article{border-left:0;border-top:1px solid var(--rule)}.bars button{font-size:.72rem}.mast{font-size:.82rem}.full-label{display:none}}
+.period-compare{margin-top:1rem;padding:.8rem 0;border-top:1px solid var(--rule)}.period-compare h3{font-size:1rem;margin:0 0 .35rem}.period-compare p{margin:.15rem 0;color:var(--muted)}.period-compare dl{display:flex;flex-wrap:wrap;gap:.45rem 1.65rem;margin:0}.period-compare dt{font-size:.875rem;color:var(--muted)}.period-compare dd{font-size:1.12rem;font-weight:650;margin:0;font-variant-numeric:tabular-nums}.period-compare .comparison-caveat{margin-top:.4rem;font-size:.875rem}
+.survey-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1.25rem;margin:1.05rem 0}.survey-results div{display:flex;flex-direction:column;gap:.15rem;border-top:2px solid var(--accent);padding-top:.45rem}.survey-results dt{font-size:.95rem}.survey-results dd{order:-1;margin:0;font-size:clamp(1.85rem,4vw,2.65rem);font-weight:700;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--accent)}@media(max-width:620px){.survey-results{grid-template-columns:1fr;gap:.65rem}.survey-results div{display:grid;grid-template-columns:4.7rem 1fr;align-items:baseline;column-gap:.6rem}}
+</style>
+<a class="skip" href="#explore">Skip to chart</a><header><div class="mast"><b>Independent research work sample</b><span>Data snapshot: April 2026</span></div><h1>Civic Evidence Explorer</h1><p class="deck">Explore BDI’s records of threats and harassment against U.S. local officials, and compare the monthly bulletins with the April workbook.</p></header>
+<main>
+<nav aria-label="Sections"><a href="#explore">Explore the data</a><a href="#releases">Release notes</a><a href="#survey">Survey snapshot</a><a href="#sources">Data library</a></nav>
+<section id="explore" class="panel"><h2>Reported records by month</h2><p class="quiet">Source: April 2026 BDI workbook. Counts reflect reported events.</p>
+<div class="filters"><label for="year">Period<select id="year"><option value="recent">Latest 12 months</option><option value="all">Full history</option></select></label><label for="kind">Category<select id="kind"><option value="">All categories</option><option value="Threat">Threat only</option><option value="Harassment">Harassment only</option><option value="Both">Both threat and harassment</option></select></label><button type="button" class="reset" id="resetFilters">Reset filters</button></div>
+<div class="plot-block"><div class="plot-head" id="metrics" aria-live="polite"></div><div class="plot-scroll" role="region" aria-label="Monthly bar chart and month buttons" tabindex="0"><div id="plotInner"><div id="axisNote" class="axis-note"></div><svg id="chart" class="chart" role="img" aria-label="Monthly recorded event counts" preserveAspectRatio="none"></svg><div id="monthButtons" class="bars" aria-label="Select a month"></div></div></div><p id="monthReadout" class="readout" aria-live="polite"></p></div>
+<aside class="period-compare" aria-labelledby="periodCompareHeading"><h3 id="periodCompareHeading">Same months a year earlier</h3><div id="periodCompare" aria-live="polite"></div></aside>
+<details><summary>View monthly values as a table</summary><div class="scroll"><table><thead><tr><th scope="col">Month</th><th scope="col">Recorded events</th></tr></thead><tbody id="monthly"></tbody></table></div></details></section>
+<section id="releases" class="panel"><h2>Bulletin release ledger</h2><p>A bulletin announces records added in one update. The April workbook contains all retained records for the selected event month.</p><div class="filters"><label for="releaseMonth">Bulletin month<select id="releaseMonth"><option value="2026-04">April 2026</option><option value="2026-03">March 2026</option><option value="2026-02">February 2026</option><option value="2026-01">January 2026</option></select></label></div><div class="compare" id="releaseMetrics" aria-live="polite"></div><p id="releaseNote" class="compare-note"></p><details><summary>View all four bulletin updates</summary><div class="scroll"><table><thead><tr><th scope="col">Bulletin</th><th scope="col">Added for featured month</th><th scope="col">Added for other months</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://bridgingdivides.princeton.edu/updates/2026/threats-and-harassment-dataset-january-2026-update">Jan 2026</a></th><td>14</td><td>At least 27</td></tr>
+<tr><th scope="row"><a href="https://bridgingdivides.princeton.edu/updates/2026/threats-and-harassment-dataset-february-2026-update">Feb 2026</a></th><td>17</td><td>At least 14</td></tr>
+<tr><th scope="row"><a href="https://bridgingdivides.princeton.edu/updates/2026/threats-and-harassment-dataset-march-2026-update">Mar 2026</a></th><td>15</td><td>At least 16</td></tr>
+<tr><th scope="row"><a href="https://bridgingdivides.princeton.edu/updates/2026/threats-and-harassment-dataset-april-2026-update">Apr 2026</a></th><td>13</td><td>7</td></tr>
+</tbody></table></div></details><p class="quiet">The workbook’s Last Updated field combines additions and edits. A full comparison requires two distinct snapshots.</p></section>
+<section id="survey" class="panel survey" aria-labelledby="survey-title">
+<h2 id="survey-title">Survey snapshot</h2>
+<p>How local elected officials described their experiences and whether concerns affected their willingness to take part in public life.</p>
+<p class="quiet">BDI and CivicPulse surveyed more than 460 local officials in Q1 2026. Results published July 23, 2026.</p>
+<dl class="survey-results">
+<div><dt>Experienced some form of hostility during the quarter</dt><dd>54%</dd></div>
+<div><dt>Worried about experiencing hostility in the future</dt><dd>46%</dd></div>
+<div><dt>Said concerns about hostility made them less willing to take part in at least one civic or political activity</dt><dd>76%</dd></div>
+</dl>
+<p class="quiet">These are published survey percentages, not incident counts. The measures overlap, and the chart filters above do not apply here.</p>
+<p><a href="https://bridgingdivides.princeton.edu/updates/2026/survey-local-elected-officials-threats-and-harassment-q1-2026">Read the BDI–CivicPulse survey findings</a></p>
+</section>
+<section id="sources" class="panel"><h2>Start with the right source</h2><div class="sources">
+<article class="tile"><h3><a href="https://bridgingdivides.princeton.edu/research/understanding-threats-and-harassment-against-local-officials/dataset">Event data</a></h3><p>What BDI recorded about threats and harassment against local officials.</p><span class="badge">Used here · download requires registration</span></article>
+<article class="tile"><h3><a href="https://bridgingdivides.princeton.edu/research/understanding-threats-and-harassment-against-local-officials/surveys">Survey research</a></h3><p>What officials report experiencing. Survey percentages describe respondents; the chart counts recorded events.</p><span class="badge">Published results used here</span></article>
+<article class="tile"><h3><a href="https://bridgingdivides.princeton.edu/uth-news-and-publications">Release bulletins</a></h3><p>What BDI announced as additions or changes. Some bulletins report only a minimum.</p><span class="badge">Used here · public</span></article>
+</div></section>
+<footer>Source: Bridging Divides Initiative, Princeton University, <a href="https://bridgingdivides.princeton.edu/research/understanding-threats-and-harassment-against-local-officials/dataset">Threats and Harassment Dataset, April 2026 snapshot</a> (workbook analyzed December 9, 2026), and its linked consortium sources. <a href="https://bridgingdivides.princeton.edu/document/3191">Project citation guide</a> · <a href="https://bridgingdivides.princeton.edu/sites/g/files/toruqf6646/files/documents/BDI_THD%20Codebook_Jun2025.pdf">Codebook</a>. This sample groups records by month and uses mutually exclusive categories. No event rows or personal details are included. Not an official BDI product.</footer>
+</main>
+<script>
+"use strict";
+const D={"rows":[{"month":"2022-01","Threat":11,"Harassment":18,"Both":1},{"month":"2022-02","Threat":7,"Harassment":14,"Both":2},{"month":"2022-03","Threat":7,"Harassment":15,"Both":4},{"month":"2022-04","Threat":17,"Harassment":6,"Both":2},{"month":"2022-05","Threat":17,"Harassment":8,"Both":4},{"month":"2022-06","Threat":26,"Harassment":8,"Both":3},{"month":"2022-07","Threat":13,"Harassment":10,"Both":3},{"month":"2022-08","Threat":24,"Harassment":9,"Both":3},{"month":"2022-09","Threat":7,"Harassment":10,"Both":2},{"month":"2022-10","Threat":17,"Harassment":16,"Both":1},{"month":"2022-11","Threat":18,"Harassment":14,"Both":5},{"month":"2022-12","Threat":32,"Harassment":19,"Both":1},{"month":"2023-01","Threat":26,"Harassment":13,"Both":6},{"month":"2023-02","Threat":17,"Harassment":11,"Both":1},{"month":"2023-03","Threat":19,"Harassment":15,"Both":3},{"month":"2023-04","Threat":27,"Harassment":12,"Both":4},{"month":"2023-05","Threat":13,"Harassment":11,"Both":3},{"month":"2023-06","Threat":22,"Harassment":31,"Both":4},{"month":"2023-07","Threat":30,"Harassment":16,"Both":1},{"month":"2023-08","Threat":39,"Harassment":25,"Both":4},{"month":"2023-09","Threat":36,"Harassment":23,"Both":5},{"month":"2023-10","Threat":21,"Harassment":38,"Both":4},{"month":"2023-11","Threat":18,"Harassment":23,"Both":1},{"month":"2023-12","Threat":17,"Harassment":23,"Both":3},{"month":"2024-01","Threat":27,"Harassment":17,"Both":3},{"month":"2024-02","Threat":26,"Harassment":18,"Both":3},{"month":"2024-03","Threat":30,"Harassment":13,"Both":5},{"month":"2024-04","Threat":38,"Harassment":19,"Both":8},{"month":"2024-05","Threat":26,"Harassment":7,"Both":3},{"month":"2024-06","Threat":22,"Harassment":18,"Both":8},{"month":"2024-07","Threat":33,"Harassment":16,"Both":7},{"month":"2024-08","Threat":26,"Harassment":13,"Both":3},{"month":"2024-09","Threat":26,"Harassment":18,"Both":3},{"month":"2024-10","Threat":31,"Harassment":19,"Both":5},{"month":"2024-11","Threat":50,"Harassment":34,"Both":5},{"month":"2024-12","Threat":30,"Harassment":13,"Both":5},{"month":"2025-01","Threat":21,"Harassment":13,"Both":4},{"month":"2025-02","Threat":40,"Harassment":15,"Both":21},{"month":"2025-03","Threat":22,"Harassment":16,"Both":6},{"month":"2025-04","Threat":24,"Harassment":9,"Both":5},{"month":"2025-05","Threat":28,"Harassment":14,"Both":4},{"month":"2025-06","Threat":36,"Harassment":20,"Both":4},{"month":"2025-07","Threat":18,"Harassment":18,"Both":3},{"month":"2025-08","Threat":17,"Harassment":6,"Both":1},{"month":"2025-09","Threat":54,"Harassment":26,"Both":13},{"month":"2025-10","Threat":37,"Harassment":4,"Both":1},{"month":"2025-11","Threat":19,"Harassment":4,"Both":4},{"month":"2025-12","Threat":14,"Harassment":9,"Both":2},{"month":"2026-01","Threat":13,"Harassment":4,"Both":1},{"month":"2026-02","Threat":18,"Harassment":5,"Both":3},{"month":"2026-03","Threat":10,"Harassment":3,"Both":3},{"month":"2026-04","Threat":4,"Harassment":7,"Both":2}]}, $=id=>document.getElementById(id);
+const F=n=>n.toLocaleString("en-US"), mf=new Intl.DateTimeFormat("en-US",{month:"short",year:"numeric",timeZone:"UTC"}), label=m=>mf.format(new Date(m+"-02T00:00:00Z"));
+[...new Set(D.rows.map(r=>r.month.slice(0,4)))].reverse().forEach(y=>$("year").add(new Option(y==="2026"?"2026 (Jan–Apr)":y,y)));
+const byMonth=new Map(D.rows.map(r=>[r.month,r]));
+const rowCount=(r,k)=>k?r[k]:r.Threat+r.Harassment+r.Both;
+const priorMonth=m=>(Number(m.slice(0,4))-1)+m.slice(4);
+let shown=[],selected=0;
+function renderPeriodCompare(raw,k,total){
+ const region=$("periodCompare");
+ const prior=raw.map(r=>byMonth.get(priorMonth(r.month)));
+ if(prior.some(r=>!r)){
+  region.innerHTML="<p>No complete year-earlier period in this workbook. Choose a later year or Latest 12 months to compare.</p>";
+  return;
+ }
+ const baseline=prior.reduce((sum,r)=>sum+rowCount(r,k),0);
+ const change=total-baseline;
+ const direction=change===0?"No change":F(Math.abs(change))+(change>0?" more":" fewer");
+ const range=label(prior[0].month)+" to "+label(prior.at(-1).month);
+ region.innerHTML="<dl><div><dt>"+range+"</dt><dd>"+F(baseline)+" recorded</dd></div><div><dt>Selected period vs. year earlier</dt><dd>"+direction+"</dd></div></dl><p class='comparison-caveat'>Compares equal months in the same workbook and category. Reporting coverage can change.</p>";
+}
+function choose(i, focus=false){
+ selected=i;
+ const [m,n]=shown[i];
+ $("monthReadout").innerHTML="<strong>"+label(m)+"</strong> · "+F(n)+" recorded "+(n===1?"event":"events");
+ [...$("monthButtons").querySelectorAll("button")].forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute("aria-pressed",i===j?"true":"false");if(focus&&i===j)b.focus();});
+ [...$("chart").querySelectorAll(".bar")].forEach((b,j)=>b.classList.toggle("selected",i===j));
+}
+function render(){
+ const y=$("year").value,k=$("kind").value;
+ const raw=y==="recent"?D.rows.slice(-12):y==="all"?D.rows:D.rows.filter(r=>r.month.startsWith(y+"-"));
+ shown=raw.map(r=>[r.month,rowCount(r,k)]);
+ const total=shown.reduce((s,r)=>s+r[1],0);
+ renderPeriodCompare(raw,k,total);
+ $("metrics").innerHTML="<strong>"+F(total)+"</strong><span>recorded events · "+label(shown[0][0])+" to "+label(shown.at(-1)[0])+"</span>";
+ $("monthly").innerHTML=shown.map(([m,n])=>'<tr><th scope="row">'+label(m)+'</th><td>'+F(n)+'</td></tr>').join("");
+ const h=100, step=30, bound=Math.max(4,Math.ceil(Math.max(...shown.map(r=>r[1]))/4)*4), w=step*shown.length;
+ $("plotInner").style.minWidth=shown.length*25+"px";
+ $("monthButtons").style.setProperty("--count",shown.length);
+ $("axisNote").textContent="Scale: 0 to "+F(bound)+" recorded events per month";
+ $("chart").setAttribute("viewBox","0 0 "+w+" 100");
+ let marks=[0,25,50,75,100].map(sy=>'<line class="grid-line" x1="0" x2="'+w+'" y1="'+sy+'" y2="'+sy+'"/>').join("");
+ shown.forEach(([m,n],i)=>{const bh=n/bound*h,x=i*step;
+ marks+='<rect class="bar-hit" data-i="'+i+'" x="'+x+'" y="0" width="30" height="100"><title>'+label(m)+': '+F(n)+'</title></rect><rect aria-hidden="true" class="bar" pointer-events="none" x="'+(x+4)+'" y="'+(100-bh)+'" width="22" height="'+bh+'"/>';
+ });
+ $("chart").innerHTML=marks;
+ $("monthButtons").innerHTML=shown.map(([m,n],i)=>'<button type="button" data-i="'+i+'" aria-label="'+label(m)+', '+F(n)+' recorded events">'+(shown.length<=12?label(m).split(" ")[0]:i===0||m.endsWith("-01")?m.slice(0,4):'<span aria-hidden="true">·</span>')+'</button>').join("");
+ choose(y==="all"?0:shown.length-1);
+}
+function interaction(e){const el=e.target.closest("[data-i]");if(el)choose(Number(el.dataset.i));}
+$("monthButtons").addEventListener("click",interaction);
+$("chart").addEventListener("click",interaction);
+$("monthButtons").addEventListener("focusin",interaction);
+$("monthButtons").addEventListener("keydown",e=>{const i={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:shown.length-1}[e.key];if(i===undefined)return;e.preventDefault();choose(Math.max(0,Math.min(i,shown.length-1)),true);});
+$("resetFilters").addEventListener("click",()=>{$("year").value="recent";$("kind").value="";render();});
+$("year").addEventListener("change",render);
+$("kind").addEventListener("change",render);
+const ledger={
+ "2026-01":[14,27,false,"january","February 26"],
+ "2026-02":[17,14,false,"february","April 8"],
+ "2026-03":[15,16,false,"march","May 4"],
+ "2026-04":[13,7,true,"april","May 27"]
+};
+function renderRelease(){
+ const month=$("releaseMonth").value,[featured,other,exact,slug,posted]=ledger[month];
+ const snapshot=D.rows.find(r=>r.month===month);
+ const total=snapshot?snapshot.Threat+snapshot.Harassment+snapshot.Both:null;
+ const metric=(value,text)=>"<div><dt>"+text+"</dt><dd>"+value+"</dd></div>";
+ $("releaseMetrics").innerHTML="<article><h3>What the bulletin added</h3><dl>"+metric(F(featured),"for "+label(month))+metric((exact?"":"At least ")+F(other),"for other months")+"</dl></article><article><h3>What the April workbook contains</h3><dl>"+metric(total===null?"Not available":F(total),"retained records for "+label(month))+"</dl></article>";
+ const precision=exact?"The bulletin gives an exact total.":"The bulletin gives only a minimum for total additions.";
+ $("releaseNote").innerHTML='<a href="https://bridgingdivides.princeton.edu/updates/2026/threats-and-harassment-dataset-'+slug+'-2026-update">Read the bulletin</a> (published '+posted+', 2026). '+precision+' These figures answer different questions. Exact edits and removals need two workbook snapshots.';
+}
+$("releaseMonth").addEventListener("change",renderRelease);
+renderRelease();
+render();
+</script></html>
